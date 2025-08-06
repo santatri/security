@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Captures</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>🖼️ Images Capturées</h1>
+  <a href="/">🔙 Retour</a>
+  <div class="gallery">
+    {% for image in images %}
+      <div style="display: inline-block; text-align: center; margin: 10px;">
+        <img src="{{ image }}" width="300" />
+        <form action="/delete_image" method="POST" style="margin-top: 5px;">
+          <input type="hidden" name="filename" value="{{ image.split('/')[-1] }}">
+          <button type="submit">🗑️ Supprimer</button>
+        </form>
+      </div>
+    {% endfor %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Interface de Surveillance</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <h1>🎥 Système de Surveillance</h1>
+
+  <div class="buttons">
+    <button onclick="startCamera()">▶️ Démarrer la caméra</button>
+    <button onclick="stopCamera()">⛔ Arrêter la caméra</button>
+    <button onclick="stopAlarm()">🔕 Arrêter l’alarme</button>
+    <button onclick="window.location.href='/captures'">🖼️ Voir les images capturées</button>
+  </div>
+
+  <h2>📡 Caméra en direct :</h2>
+  <img id="liveFeed" src="/video_feed" width="640" height="480" />
+
+  <script>
+    function startCamera() {
+      fetch('/start_camera').then(r => r.text()).then(alert);
+    }
+    function stopCamera() {
+      fetch('/stop_camera').then(r => r.text()).then(alert);
+    }
+    function stopAlarm() {
+      fetch('/stop_alarm').then(r => r.text()).then(alert);
+    }
+  </script>
+</body>
+</html>
